@@ -15,7 +15,7 @@ const DEFAULT_COLOR: Rgb = Rgb {
 };
 
 // Linux kernel ioctl / flock constants (x86_64)
-const I2C_SLAVE: u64 = 0x0703;
+const I2C_TARGET_ADDR_IOCTL: u64 = 0x0703;
 const I2C_SMBUS: u64 = 0x0720;
 const I2C_SMBUS_WRITE: u8 = 0;
 const I2C_SMBUS_READ: u8 = 1;
@@ -172,8 +172,8 @@ impl Smbus {
         })
     }
 
-    fn set_slave(&self, addr: u8) -> io::Result<()> {
-        let rc = unsafe { ioctl(self.file.as_raw_fd(), I2C_SLAVE, addr as u64) };
+    fn select_target(&self, addr: u8) -> io::Result<()> {
+        let rc = unsafe { ioctl(self.file.as_raw_fd(), I2C_TARGET_ADDR_IOCTL, addr as u64) };
         if rc < 0 {
             Err(io::Error::last_os_error())
         } else {
@@ -348,7 +348,7 @@ fn ene_mode_name(direct: u8, mode: u8) -> &'static str {
 }
 
 fn probe_ene_stick(bus: &Smbus, addr: u8, read_direct_colors: bool) -> Option<EneStickState> {
-    if bus.set_slave(addr).is_err() {
+    if bus.select_target(addr).is_err() {
         return None;
     }
 
@@ -442,8 +442,8 @@ fn apply_ene_stick(
     off: bool,
     save_flash: bool,
 ) -> Result<(), String> {
-    bus.set_slave(addr)
-        .map_err(|e| format!("failed to select SMBus slave 0x{addr:02X}: {e}"))?;
+    bus.select_target(addr)
+        .map_err(|e| format!("failed to select SMBus target 0x{addr:02X}: {e}"))?;
 
     for attempt in 1..=5 {
         if attempt > 1 {
