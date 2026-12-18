@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically verify ENE DDR5 DRAM RGB stays emerald
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=2min
+AccuracySec=15s
+Unit=emeraldrgb-check.service
+
+[Install]
+WantedBy=timers.target

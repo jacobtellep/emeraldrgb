@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply static emerald RGB to ENE DDR5 DRAM and Gigabyte IT5711
+After=systemd-modules-load.service systemd-udev-settle.service suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/emeraldrgb apply
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target

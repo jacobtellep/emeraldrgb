@@ -1,0 +1,7 @@
+[Unit]
+Description=Verify ENE DDR5 DRAM RGB has not drifted and fix if needed
+After=emeraldrgb.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/emeraldrgb check

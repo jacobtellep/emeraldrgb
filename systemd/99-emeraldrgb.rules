@@ -1,0 +1,3 @@
+# Allow the active local user to run emeraldrgb without sudo even if OpenRGB is uninstalled
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="5711", TAG+="uaccess"
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-*", ATTR{name}=="SMBus I801*", TAG+="uaccess"

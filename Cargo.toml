@@ -1,0 +1,12 @@
+[package]
+name = "emeraldrgb"
+version = "0.1.0"
+edition = "2024"
+description = "Fast, zero-dependency RGB controller CLI for ENE DDR5 DRAM and Gigabyte IT5711"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
